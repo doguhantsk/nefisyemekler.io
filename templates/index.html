@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Ana Sayfa - Nefis Yemekler{% endblock %}
+
+{% block content %}
+<section class="hero-wrapper pt-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-center text-lg-start mb-5 mb-lg-0">
+                <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill">🔥 Haftanın Trendi</span>
+                <h1 class="hero-title">Lezzetin Sanata<br>Dönüştüğü Yer.</h1>
+                <p class="hero-desc">En lezzetli tarifler ve kalori takibi ile mutfağınızda şef sizsiniz. Binlerce tarifi keşfedin.</p>
+                
+                <form action="{{ url_for('search') }}" method="GET" class="d-flex position-relative mb-4">
+                    <input type="search" name="q" class="form-control glass-search w-100" placeholder="Bugün ne pişirmek istersin? (Örn: Makarna, Kek...)" value="{{ request.args.get('q', '') }}">
+                    <button class="btn position-absolute end-0 top-0 h-100 pe-4 text-white" type="submit">
+                        <i class="fas fa-search fa-lg"></i>
+                    </button>
+                </form>
+
+                <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+                    <a href="{{ url_for('add_recipe') }}" class="btn btn-primary-glow"><i class="fas fa-plus-circle me-2"></i> Tarif Ekle</a>
+                    <a href="#recipes-grid" class="btn btn-outline-light rounded-pill px-4">Keşfet</a>
+                </div>
+            </div>
+
+            <div class="col-lg-6 text-center position-relative">
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: radial-gradient(circle, rgba(255, 159, 67, 0.2) 0%, transparent 70%); z-index: -1;"></div>
+                
+                <img src="{{ url_for('static', filename='images/hero-bg.png') }}" 
+                     onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop'"
+                     class="floating-plate img-fluid" alt="Lezzetli Yemek">
+                
+                <div class="glass-card position-absolute start-0 bottom-0 p-3 d-none d-md-block" style="width: 180px; height: auto; bottom: 50px !important; animation: floatPlate 5s infinite reverse;">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-success rounded-circle p-2 me-2"><i class="fas fa-leaf text-white"></i></div>
+                        <div class="text-start">
+                            <small class="d-block text-muted" style="font-size: 10px;">Günün Tavsiyesi</small>
+                            <span class="fw-bold text-white">Sağlıklı & Taze</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="recipes-grid" class="py-5">
+    <div class="container">
+        <div class="mb-5">
+            <h2 class="fw-bold mb-1" style="font-family: 'Playfair Display', serif;">En Yeni Tarifler</h2>
+            <p class="text-muted mb-0">Topluluğumuzun paylaştığı son lezzetler</p>
+        </div>
+
+        {% if recipes %}
+        <div class="row g-4">
+            {% for recipe in recipes %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="glass-card">
+                    <div class="card-img-wrapper">
+                        {% if recipe.image %}
+                        {% if '://' in recipe.image or recipe.image.startswith('//') %}
+                        <img src="{{ recipe.image }}" class="card-img-top" alt="{{ recipe.title }}">
+                        {% else %}
+                        <img src="{{ url_for('static', filename='uploads/' + recipe.image) }}" class="card-img-top" alt="{{ recipe.title }}">
+                        {% endif %}
+                        {% else %}
+                        <div class="d-flex align-items-center justify-content-center h-100 bg-secondary">
+                            <i class="fas fa-utensils fa-3x text-white-50"></i>
+                        </div>
+                        {% endif %}
+                        <span class="badge bg-primary position-absolute top-0 end-0 m-3">{{ recipe.category.name }}</span>
+                    </div>
+                    
+                    <div class="card-body">
+                        <h5 class="card-title">{{ recipe.title }}</h5>
+                        <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top border-secondary">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1 text-warning"></i> {{ recipe.prep_time }} dk
+                            </small>
+                            <small class="text-muted">
+                                <i class="fas fa-fire me-1 text-danger"></i> {{ recipe.servings }} Kişilik
+                            </small>
+                        </div>
+                        <a href="{{ url_for('recipe_detail', recipe_id=recipe.id) }}" class="btn btn-sm btn-outline-light w-100 mt-3 rounded-pill">Tarifi İncele</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-cookie-bite fa-4x text-muted mb-3"></i>
+            <h3 class="text-muted">Henüz hiç tarif eklenmemiş.</h3>
+            <a href="{{ url_for('add_recipe') }}" class="btn btn-primary-glow mt-3">İlk Tarifi Sen Ekle</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,406 @@
+/* --- MODERN DEĞİŞKENLER & RESET --- */
+:root {
+    --bg-dark: #0f172a; /* Derin Lacivert */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --primary: #ff9f43; /* Gurme Turuncu */
+    --accent: #1dd1a1; /* Taze Yeşil */
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    scroll-padding-top: 80px; /* Navbar yüksekliği kadar scroll offset */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* --- ARKA PLAN EFEKTLERİ (Yüzen Işıklar) --- */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    animation: floatBg 10s infinite alternate;
+}
+body::before {
+    background: rgba(255, 159, 67, 0.15); /* Turuncu ışık */
+    top: -10%;
+    left: -10%;
+}
+body::after {
+    background: rgba(29, 209, 161, 0.1); /* Yeşil ışık */
+    bottom: -10%;
+    right: -10%;
+}
+
+@keyframes floatBg {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(30px, 30px); }
+}
+
+/* --- ANA İÇERİK ALANI (Main) --- */
+main {
+    flex: 1;
+    width: 100%;
+}
+
+/* --- GLASSMORPHISM NAVBAR --- */
+.navbar-glass {
+    background: rgba(15, 23, 42, 0.8) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-main) !important;
+}
+.navbar-brand i { color: var(--primary); }
+
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    transition: 0.3s;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--primary) !important;
+    text-shadow: 0 0 10px rgba(255, 159, 67, 0.4);
+}
+
+/* --- KATEGORILER DROPDOWN --- */
+.dropdown-menu-categories {
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 15px;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.dropdown-menu-categories .dropdown-item {
+    color: var(--text-muted) !important;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 0.25rem;
+    transition: all 0.3s ease;
+}
+
+.dropdown-menu-categories .dropdown-item:hover {
+    background: linear-gradient(135deg, rgba(255, 159, 67, 0.2) 0%, rgba(29, 209, 161, 0.2) 100%);
+    color: var(--primary) !important;
+    transform: translateX(5px);
+}
+
+.dropdown-menu-categories .dropdown-item i {
+    color: var(--primary);
+    opacity: 0.7;
+}
+
+/* --- HERO BÖLÜMÜ --- */
+.hero-wrapper {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    line-height: 1.1;
+    background: linear-gradient(to right, #fff, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+}
+
+.hero-desc {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+/* Yüzen Yemek Resmi Animasyonu */
+.floating-plate {
+    border-radius: 50% !important;
+    width: 450px;      
+    height: 450px;     
+    object-fit: cover;
+    background-color: transparent; 
+    box-shadow: 0 0 50px rgba(0,0,0,0.5); 
+    animation: floatPlate 6s ease-in-out infinite;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+}
+@keyframes floatPlate {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+/* --- GLASS CARDS (TARİF KARTLARI) --- */
+.glass-card {
+    background: rgba(15, 23, 42, 0.6); /* Daha koyu ve okunaklı zemin */
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.4s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.glass-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.card-img-wrapper {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.glass-card:hover .card-img-top {
+    transform: scale(1.1);
+}
+
+.glass-card .card-body {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.glass-card .card-title {
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.glass-card .text-muted {
+    color: #94a3b8 !important;
+}
+
+/* Kartlardaki Resimlerin Beyaz Köşelerini Kesme */
+.card-img-wrapper img,
+.glass-card img {
+    /* İsteğe bağlı: Kart içindeki resimleri de yuvarlak yapmak istersen burayı aç */
+    /* border-radius: 50%; aspect-ratio: 1/1; */
+    object-fit: cover;
+}
+
+/* Butonlar */
+.btn-primary-glow {
+    background: linear-gradient(45deg, var(--primary), #ff6b6b);
+    border: none;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(255, 159, 67, 0.3);
+    transition: 0.3s;
+}
+.btn-primary-glow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 159, 67, 0.5);
+    color: white;
+}
+
+/* Arama Kutusu */
+.glass-search {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    color: white;
+    border-radius: 50px;
+    padding: 15px 25px;
+}
+.glass-search:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary);
+    box-shadow: none;
+    color: white;
+}
+.glass-search::placeholder { color: rgba(255,255,255,0.5); }
+
+/* --- FORM ELEMANLARI (Cam Görünüm) --- */
+.form-control, .form-select, .input-group-text {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: white !important;
+    border-radius: 15px;
+    padding: 12px 20px;
+    backdrop-filter: blur(5px);
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 20px rgba(255, 159, 67, 0.2);
+}
+
+.form-control::placeholder { color: rgba(255, 255, 255, 0.4); }
+
+/* Tablolar */
+.table { color: var(--text-muted); border-color: var(--glass-border); }
+.table th { color: var(--text-main); font-family: 'Playfair Display', serif; }
+
+/* --- DARK MODE --- */
+body.dark-mode {
+    --bg-dark: #000000;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-muted: #6b7280;
+}
+
+body.dark-mode::before { background: rgba(255, 159, 67, 0.08); }
+body.dark-mode::after { background: rgba(29, 209, 161, 0.06); }
+
+#darkModeToggle { transition: all 0.3s ease; }
+#darkModeToggle:hover {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    transform: scale(1.1);
+}
+
+/* --- MODERN FOOTER (Düzeltilmiş) --- */
+.glass-footer {
+    flex-shrink: 0; /* Footer'ın sıkışmasını önle */
+    background: #0f172a; /* Koyu zemin (Arkayı göstermez) */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    margin-top: auto; /* Kendini en alta yasla */
+    padding-top: 3rem;
+}
+
+.footer-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.footer-link:hover {
+    color: var(--primary);
+    transform: translateX(5px);
+}
+
+.social-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 159, 67, 0.4);
+}
+
+/* --- FOOTER FINAL --- */
+footer, .glass-footer {
+    flex-shrink: 0;
+    background: #0f172a;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    width: 100%;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+    padding: 3rem 0;
+    margin-top: 500px;
+}
+/* --- ODAK MODU (PİŞİRME EKRANI) --- */
+.focus-mode-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0f172a; /* Tamamen koyu zemin */
+    z-index: 9999; /* Her şeyin üstünde */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    transition: opacity 0.3s ease;
+}
+
+/* Kapatma Butonu (Sağ Üst) */
+.btn-close-focus {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-close-focus:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+/* Adım Yazısı Animasyonu */
+.step-text-anim {
+    animation: slideUp 0.5s ease forwards;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navigasyon Butonları */
+.focus-nav-btn {
+    transition: 0.3s;
+}
+.focus-nav-btn:hover {
+    transform: scale(1.1);
+}
